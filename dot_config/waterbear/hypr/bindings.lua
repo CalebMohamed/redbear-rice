@@ -19,7 +19,8 @@ local closeWindowBind = hl.bind(mainMod .. " + SHIFT + C", hl.dsp.window.close()
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 
--- wallpaper change
+-- wallpaper change, b random, shift + b select
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("set-background"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("ls $HOME/Pictures/wallpapers | wmenu-pretty -p 'select wallpaper' -l 10 -i | xargs -I {} set-background '{}'"))
 -- lock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("waterbear-lock"))

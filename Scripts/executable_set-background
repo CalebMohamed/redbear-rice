@@ -3,21 +3,30 @@
 SOURCE_DIR="$HOME/Pictures/wallpapers"
 BLUR_DIR="$HOME/Pictures/wallpapers-processed"
 CURRENT="$HOME/.local/share/current_wallpaper"
+queue="$HOME/.cache/waterbear/wallpaper-queue"
 
 blur-wallpapers
 
-# Use explicitly supplied wallpaper, otherwise restore the previous one
+# Use explicitly supplied wallpaper, otherwise select from shuffled queue
 if [ -n "$1" ]; then
-    wallpaper="$SOURCE_DIR/$1"
-    blurpaper="$BLUR_DIR/$1"
-elif [ -L "$CURRENT" ] && [ -e "$CURRENT" ]; then
-    blurpaper="$(readlink -f "$CURRENT")"
-    wallpaper="$SOURCE_DIR/$(basename "$blurpaper")"
+    filename="$1"
 else
-    wallpaper="$SOURCE_DIR/arch-desktop.jpg"
-    blurpaper="$BLUR_DIR/arch-desktop.jpg"
-    echo "no wallpaper selected and no previous wallpaper exists. (so defaulted to arch desktop)"
+    # Create cache directory if needed
+    mkdir -p "$(dirname "$queue")"
+
+    # Refill queue when all wallpapers have been used
+    if [ ! -s "$queue" ]; then
+        find "$SOURCE_DIR" -maxdepth 1 -type f -iname '*.jpg' \
+            -printf '%f\n' | shuf > "$queue"
+    fi
+
+    # Select next wallpaper and remove it from queue
+    filename=$(head -n 1 "$queue")
+    sed -i '1d' "$queue"
 fi
+
+wallpaper="$SOURCE_DIR/$filename"
+blurpaper="$BLUR_DIR/$filename"
 
 pkill -x swaybg
 swaybg -i "$blurpaper" -m fill > /dev/null 2>&1 &

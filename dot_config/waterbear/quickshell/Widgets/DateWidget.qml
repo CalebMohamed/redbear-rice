@@ -11,7 +11,7 @@ Text {
 
   property bool highlighted: false
 
-  text: Time.date
+  text: Time.clockOpen ? "__ ___" : Time.date
   font: Shell.Style.uiFont
   color: highlighted ? Colors.accent : Colors.text
 

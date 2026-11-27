@@ -55,6 +55,7 @@ Scope {
         RAMWidget{}
         StorageWidget{}
         TemperatureWidget{}
+        AudioDeviceWidget{}
       }
     }
 
@@ -70,7 +71,8 @@ Scope {
         anchors.centerIn: parent
         spacing: 12
 
-        TitleWidget{}
+        // TitleWidget{} // i don't really like the clutter
+        DateWidget{}
       }
     }
 
@@ -127,7 +129,6 @@ Scope {
         spacing: 12
 
         WorkspaceIndicator{}
-        DateWidget{}
       }
     }
 
