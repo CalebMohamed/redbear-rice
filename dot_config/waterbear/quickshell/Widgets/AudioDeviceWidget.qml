@@ -1,3 +1,4 @@
+
 import QtQuick
 
 import qs as Shell
@@ -10,39 +11,34 @@ Item {
 
   readonly property var devices: Audio.outputDevices
 
-  // Prefer the selected peripheral.
   readonly property var device: {
     if (devices.length === 0)
-      return null
+    return null
 
     return devices.find(d => d.selected) || devices[0]
   }
 
   readonly property bool active: device !== null
 
-  // Presentation belongs entirely to the widget.
   readonly property string icon: {
     if (!device)
-      return ""
+    return ""
 
     return device.type === "bluetooth" ? "󰂯" : "󰋋"
   }
 
   readonly property string deviceName: {
     if (!device)
-      return ""
+    return ""
 
     if (device.type === "headphones")
-      return "Headphones"
+    return device.type
 
     return device.name
   }
 
-  readonly property string status:
-    device && device.selected ? "Active" : "Not selected"
-
-  implicitHeight: content.implicitHeight
-  implicitWidth: active ? content.implicitWidth : 0
+  implicitHeight: background.implicitHeight
+  implicitWidth: active ? background.implicitWidth : 0
 
   clip: true
 
@@ -53,30 +49,41 @@ Item {
     }
   }
 
-  Row {
-    id: content
+  Rectangle {
+    id: background
 
-    spacing: 6
+    radius: 6
+    // makes the background disappear instantly so it isn't animated weirdly
+    // when the text disappears
+    color: root.device && root.device.selected
+    ? Colors.textMuted
+    : "transparent"
 
-    Text {
-      text: root.icon
-      font: Shell.Style.uiFont
-      color: Colors.accent
-    }
+    implicitWidth: content.implicitWidth + 12
+    implicitHeight: content.implicitHeight + 4
 
-    Text {
-      text: root.deviceName
-      font: Shell.Style.uiFont
-      color: Colors.text
-    }
+    Row {
+      id: content
 
-    Text {
-      text: root.status
-      font: Shell.Style.uiFont
-      color: root.device && root.device.selected
-        ? Colors.accent
-        : Colors.text
-      opacity: 0.7
+      anchors.centerIn: parent
+      spacing: 6
+
+      Text {
+        text: root.icon
+        font: Shell.Style.uiFont
+        color: root.device && root.device.selected
+        ? Colors.background
+        : Colors.backgroundAlt
+      }
+
+      Text {
+        text: root.deviceName.toLowerCase()
+        font: Shell.Style.uiFont
+        color: root.device && root.device.selected
+        ? Colors.background
+        : Colors.backgroundAlt
+      }
     }
   }
 }
+
