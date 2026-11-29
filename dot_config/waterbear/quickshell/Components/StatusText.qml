@@ -19,7 +19,7 @@ Item {
 
   Behavior on implicitWidth {
     NumberAnimation {
-      duration: 200
+      duration: 300
       easing.type: Easing.OutCubic
     }
   }

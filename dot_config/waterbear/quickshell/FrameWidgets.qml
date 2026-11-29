@@ -55,10 +55,13 @@ Scope {
         RAMWidget{}
         StorageWidget{}
         TemperatureWidget{}
+        // a bunch of conditional status widgets
         AudioDeviceWidget{}
+        MuteWidget{}
         MicrophoneWidget{}
-        ExternalDisplayWidget{}
+        CameraWidget{}
         USBWidget{}
+        ExternalDisplayWidget{}
       }
     }
 
