@@ -1,4 +1,3 @@
-
 import QtQuick
 
 import qs as Shell
@@ -41,7 +40,12 @@ Item {
   implicitWidth: active ? background.implicitWidth : 0
 
   clip: true
+  visible: active
 
+  // this has some overlap with the StatusText component
+  // but is different in that it has two text parts in a row
+  
+  // this makes the appearance animated
   Behavior on implicitWidth {
     NumberAnimation {
       duration: 200

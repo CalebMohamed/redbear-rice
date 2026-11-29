@@ -26,12 +26,16 @@ hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("ls $HOME/Pictures/wallpapers
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("waterbear-lock"))
 -- open system centre
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call centre toggle"))
+-- open system clock
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call clock toggle"))
+-- cycle power mode
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs ipc call power cycle"))
+-- cycle caffeine mode (idle inhibit)
+hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call caffeine toggle"))
 -- selection oracle
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("selection-oracle"))
 -- open a program
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(menu))
--- open system clock
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call clock toggle"))
 
 -- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + D", hl.dsp.layout("togglesplit"))    -- dwindle only

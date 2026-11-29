@@ -9,6 +9,7 @@ import WallustTheme
 
 import "./Widgets"
 import "./Widgets/Timer"
+import "./Services"
 
 Scope {
   id: root
@@ -49,13 +50,15 @@ Scope {
         anchors.centerIn: parent
         spacing: 12
 
-        // SystemStats{}
         PowerWidget{}
         CPUWidget{}
         RAMWidget{}
         StorageWidget{}
         TemperatureWidget{}
         AudioDeviceWidget{}
+        MicrophoneWidget{}
+        ExternalDisplayWidget{}
+        USBWidget{}
       }
     }
 
@@ -92,8 +95,20 @@ Scope {
         anchors.centerIn: parent
         spacing: 12
 
+        CaffeineWidget{}
+        PowerModeWidget{}
         NetworkWidget{}
       }
+    }
+
+    Component.onCompleted: {
+      if (Caffeine.inhibitorWindow === null)
+      Caffeine.inhibitorWindow = this
+    }
+
+    Component.onDestruction: {
+      if (Caffeine.inhibitorWindow === this)
+      Caffeine.inhibitorWindow = null
     }
   }
 

@@ -98,6 +98,42 @@ Scope {
     screen: Time.clockScreen
   }
 
+  IpcHandler {
+    target: "caffeine"
+
+    function toggle(): void {
+      Caffeine.toggle()
+    }
+
+    function disable(): void {
+      Caffeine.disable()
+    }
+
+    function enable(): void {
+      Caffeine.enable()
+    }
+  }
+
+  IpcHandler {
+    target: "power"
+
+    function cycle(): void {
+      PowerMode.cycle()
+    }
+
+    function saver(): void {
+      PowerMode.powerSaver()
+    }
+
+    function balanced(): void {
+      PowerMode.balanced()
+    }
+
+    function performance(): void {
+      PowerMode.performance()
+    }
+  }
+
   Variants {
     model: Quickshell.screens
 

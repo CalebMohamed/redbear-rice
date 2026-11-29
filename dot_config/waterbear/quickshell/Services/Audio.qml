@@ -16,6 +16,14 @@ Singleton {
   readonly property bool muted: available ? sink.audio.muted : false
   readonly property int percentage: Math.round(volume * 100)
 
+  
+  // Active microphone capture streams.
+  property var microphoneApplications: []
+
+  readonly property bool microphoneActive:
+    microphoneApplications.length > 0
+
+
   // Raw peripheral data for presentation widgets.
   // Each entry: { name, type, selected }
   property var outputDevices: []
@@ -80,13 +88,53 @@ Singleton {
   // Refresh when the default sink changes.
   onSinkChanged: refreshDevices()
 
+  function refreshMicrophone(): void {
+    if (!microphoneQuery.running)
+      microphoneQuery.running = true
+  }
+
+  Process {
+    id: microphoneQuery
+
+    command: ["pactl", "-f", "json", "list", "source-outputs"]
+
+    stdout: StdioCollector {
+      onStreamFinished: {
+        try {
+          const streams = JSON.parse(text)
+
+          root.microphoneApplications = streams
+            .filter(s => {
+              const props = s.properties || {}
+              const mediaClass = props["media.class"] || ""
+              const name = String(s.source || "")
+
+              return mediaClass !== "Stream/Output/Audio"
+                && !name.includes(".monitor")
+            })
+            .map(s => {
+              const props = s.properties || {}
+              return props["application.name"]
+                || props["media.name"]
+                || "Unknown"
+            })
+        } catch (error) {
+          console.warn("Microphone query failed:", error)
+        }
+      }
+    }
+  }
+
   // Also detect physical jack changes and new Bluetooth sinks.
   Timer {
     interval: 2000
     running: true
     repeat: true
     triggeredOnStart: true
-    onTriggered: root.refreshDevices()
+    onTriggered: {
+      root.refreshDevices()
+      root.refreshMicrophone()
+    }
   }
 
   function setVolume(value: real): void {
