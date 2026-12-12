@@ -30,8 +30,10 @@ hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call centre toggle"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call clock toggle"))
 -- cycle power mode
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("qs ipc call power cycle"))
--- cycle caffeine mode (idle inhibit)
+-- toggle caffeine mode (idle inhibit)
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call caffeine toggle"))
+-- toggle wireguard 
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wireguard toggle"))
 -- selection oracle
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("selection-oracle"))
 -- open a program

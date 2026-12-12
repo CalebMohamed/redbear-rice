@@ -18,3 +18,4 @@ singleton Temperature 1.0 Temperature.qml
 singleton Time 1.0 Time.qml
 singleton TimerService 1.0 TimerService.qml
 singleton USB 1.0 USB.qml
+singleton WireGuard 1.0 WireGuard.qml

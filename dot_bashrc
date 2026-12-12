@@ -14,3 +14,7 @@ export BROWSER=firefox
 export STARSHIP_CONFIG=~/.starship.toml
 
 eval "$(starship init bash)"
+
+[ -f "/home/caleb/.ghcup/env" ] && . "/home/caleb/.ghcup/env" # ghcup-env
+
+export PATH="$HOME/.local/share/JetBrains/Toolbox/scripts:$PATH"

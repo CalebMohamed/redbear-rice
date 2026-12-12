@@ -134,6 +134,14 @@ Scope {
     }
   }
 
+  IpcHandler {
+    target: "wireguard"
+
+    function toggle(): void {
+      WireGuard.toggle()
+    }
+  }
+
   Variants {
     model: Quickshell.screens
 

@@ -100,6 +100,7 @@ Scope {
 
         CaffeineWidget{}
         PowerModeWidget{}
+        WireGuardWidget{}
         NetworkWidget{}
       }
     }
