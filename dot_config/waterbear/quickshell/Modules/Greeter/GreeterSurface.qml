@@ -9,6 +9,8 @@ FloatingWindow {
   visible: true
   color: "transparent"
 
+  fullscreen: true
+
   AuthView {
     anchors.fill: parent
 

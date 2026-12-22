@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 
+# takes logs to a log file!
+mkdir -p "$HOME/.local/state"
+exec >>"$HOME/.local/state/session.log" 2>&1
+
 echo "loading profile"
 
 PROFILE="${1:-}"

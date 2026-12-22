@@ -3,6 +3,9 @@ set -eu
 
 export QML_IMPORT_PATH=/etc/greetd/qml
 export QT_QPA_PLATFORM=wayland
+export XKB_DEFAULT_LAYOUT=gb
 
+# suppresses the terminal output of the greeter
 exec /usr/bin/cage -s -- /usr/bin/qs \
-    -p /etc/greetd/waterbear/quickshell/greeter.qml
+    -p /etc/greetd/waterbear/quickshell/greeter.qml \
+    2>&1 | systemd-cat -t waterbear-greeter
