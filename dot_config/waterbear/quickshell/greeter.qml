@@ -2,5 +2,8 @@ import Quickshell
 import qs.Modules.Greeter
 
 Scope {
-  GreeterContext {}
+  GreeterContext {
+    defaultUsername: "caleb"
+    defaultSession: "waterbear"
+  }
 }

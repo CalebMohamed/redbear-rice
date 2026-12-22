@@ -6,10 +6,7 @@ QtObject {
 
   required property string username
 
-  property list<string> command: [
-    "/home/caleb/.local/bin/start-session",
-    "waterbear"
-  ]
+  required property list<string> command
 
   readonly property bool available: Greetd.available
   readonly property bool active: Greetd.state !== GreetdState.Inactive
