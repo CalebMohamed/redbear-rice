@@ -34,11 +34,10 @@ swaybg -i "$blurpaper" -m fill > /dev/null 2>&1 &
 ln -sf "$blurpaper" "$CURRENT"
 
 echo "$wallpaper"
-wallust run "$wallpaper"
+wallust run "$wallpaper" && sync-greeter-theme
 
 # sends the reload signals to relevant programs
 pkill -USR1 -x dwl
 makoctl reload
 qs ipc call shell reload
 hyprctl reload
-

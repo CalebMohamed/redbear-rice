@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+
+source="$HOME/.cache/wallust/greeter.json"
+destination="/var/lib/greetd/theme"
+target="$destination/colors.json"
+
+# Stage the palette on the destination filesystem.
+tmp=$(mktemp "$destination/.colors.XXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+
+# Validate and normalise the palette.
+jq -eS '
+  select(type == "object")
+  | select(length == 23)
+  | select(all(.[]; type == "string" and test("^#[0-9a-fA-F]{6}$")))
+' "$source" > "$tmp"
+
+# Skip deployment if unchanged.
+if cmp -s "$tmp" "$target"; then
+  exit 0
+fi
+
+# Publish atomically.
+chmod 644 "$tmp"
+mv -fT "$tmp" "$target"

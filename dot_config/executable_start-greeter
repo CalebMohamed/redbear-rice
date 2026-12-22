@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+export QML_IMPORT_PATH=/etc/greetd/qml
+export QT_QPA_PLATFORM=wayland
+
+exec /usr/bin/cage -s -- /usr/bin/qs \
+    -p /etc/greetd/waterbear/quickshell/greeter.qml
