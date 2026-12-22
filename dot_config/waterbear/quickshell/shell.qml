@@ -5,10 +5,11 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Networking
 
-import "./Components"
-import "./Services"
-import "./Modules/OSD"
-import "./Modules/Centre"
+import "./Components/"
+import "./Services/"
+import "./Modules/Frame/"
+import "./Modules/OSD/"
+import "./Modules/Centre/"
 
 Scope {
   // this is for the wallust triggered reloads

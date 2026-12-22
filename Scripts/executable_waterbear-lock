@@ -1,2 +1,2 @@
 #!/bin/sh
-exec qs -c "$HOME/.config/waterbear/quickshell/Modules/Lock"
+exec qs -p "$HOME/.config/waterbear/quickshell/lock.qml"

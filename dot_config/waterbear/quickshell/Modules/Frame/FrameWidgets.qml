@@ -7,9 +7,9 @@ import QtQuick.Controls
 import qs as Shell
 import WallustTheme
 
-import "./Widgets"
-import "./Widgets/Timer"
-import "./Services"
+import "../../Widgets/"
+import "../../Widgets/Timer/"
+import "../../Services/"
 
 Scope {
   id: root

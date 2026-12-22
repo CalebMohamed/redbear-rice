@@ -6,8 +6,6 @@ import Quickshell.Wayland
 import WallustTheme
 import qs as Shell
 
-import "./Services"
-
 WlSessionLockSurface {
   id: root
 
@@ -31,6 +29,7 @@ WlSessionLockSurface {
 
     Clock {}
 
+    // decorative row of circles
     Row {
       height: Shell.Style.passwordFont.pixelSize * 2
       width: Shell.Style.passwordFont.pixelSize * 9
@@ -77,6 +76,7 @@ WlSessionLockSurface {
       }
     }
 
+    // password input
     TextInput {
       id: passwordInput
 
@@ -111,6 +111,25 @@ WlSessionLockSurface {
     }
   }
 
+  Row {
+    anchors {
+      right: parent.right
+      top: parent.top
+      rightMargin: 60
+      topMargin: 60
+    }
+
+    spacing: 12
+
+    AudioIcon {
+      anchors.verticalCenter: parent.verticalCenter
+    }
+    PowerIcon {
+      anchors.verticalCenter: parent.verticalCenter
+    }
+  }
+
+  // username display
   Text {
     anchors {
       left: parent.left
@@ -124,36 +143,7 @@ WlSessionLockSurface {
     color: Colors.text
   }
 
-  function icon(p,c) {
-    return p === null ? ""
-    : c ? ""
-    : p < 20 ? ""
-    : p < 40 ? ""
-    : p < 60 ? ""
-    : p < 80 ? ""
-    : ""
-  }
-
-  function colour(p,c) {
-    return p === null ? Colors.textMuted
-    : c ? Colors.accent
-    : p < 10 ? Colors.urgent
-    : Colors.text
-  }
-
-  Text {
-    anchors {
-      right: parent.right
-      top: parent.top
-      rightMargin: 60
-      topMargin: 60
-    }
-
-    text: `${icon(Power.percentage, Power.charging)}`
-    font: Shell.Style.iconFont
-    color: colour(Power.percentage, Power.charging)
-  }
-
+  // status text
   Text {
     anchors {
       right: parent.right

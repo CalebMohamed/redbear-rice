@@ -4,17 +4,10 @@ import Quickshell
 import WallustTheme
 import qs as Shell
 
+import "../../Services/"
+
 Text {
-  SystemClock {
-    id: clock
-    precision: SystemClock.Minutes
-  }
-
-  width: parent.width
-  horizontalAlignment: Text.AlignLeft
-
-  text: Qt.formatDateTime(clock.date, "HH:mm")
-
+  text: Time.time
   color: Colors.text
   font: Shell.Style.clockFont
 }

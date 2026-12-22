@@ -7,9 +7,9 @@ import Quickshell.Hyprland
 Singleton {
   id: root
 
-  readonly property string dateTime: Qt.formatDateTime(clock.date, "ddd d MMM | hh:mm AP")
+  readonly property string dateTime: Qt.formatDateTime(clock.date, "ddd d MMM | HH:mm")
   readonly property string date: Qt.formatDateTime(clock.date, "d MMM")
-  readonly property string time: Qt.formatDateTime(clock.date, "hh:mm AP")
+  readonly property string time: Qt.formatDateTime(clock.date, "HH:mm")
 
   // is also responsible for whether the clock is showing at the top of the screen
   // and determines which screen the clock should open on
