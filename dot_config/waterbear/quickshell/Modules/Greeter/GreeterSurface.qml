@@ -2,6 +2,9 @@ import QtQuick
 import Quickshell
 import qs.Components.Auth
 
+import WallustTheme
+import qs as Shell
+
 FloatingWindow {
   id: root
 
@@ -57,6 +60,31 @@ FloatingWindow {
       bottom: parent.bottom
       leftMargin: 60
       bottomMargin: 140
+    }
+  }
+
+  // control hints for the user
+  Column {
+    anchors {
+      top: parent.top
+      left: parent.left
+      topMargin: 60
+      leftMargin: 60
+    }
+
+    spacing: 6
+
+    Repeater {
+      model: ["◆+u  select user", "◆+s  select session", "◆/󰘳/󰖳"]
+      
+
+      Text {
+        required property string modelData
+
+        text: modelData
+        font: Shell.Style.uiFont
+        color: Colors.textMuted
+      }
     }
   }
 
