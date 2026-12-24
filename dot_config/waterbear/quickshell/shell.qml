@@ -166,6 +166,10 @@ Scope {
     function toggle(): void {
       FocusMode.toggle()
     }
+
+    function palette(): void {
+      FocusMode.togglePalette()
+    }
   }
 
   Variants {
@@ -195,6 +199,7 @@ Scope {
 
         MinimalShell {
           screen: screenScope.modelData
+          showPalette: FocusMode.showPalette
         }
       }
 

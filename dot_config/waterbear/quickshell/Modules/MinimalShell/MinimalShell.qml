@@ -1,5 +1,7 @@
 import QtQuick
 import Quickshell
+import Quickshell.Wayland
+
 import qs as Shell
 import WallustTheme
 
@@ -10,6 +12,7 @@ Scope {
   id: root
 
   required property var screen
+  property var showPalette: false
 
   PanelWindow {
     screen: root.screen
@@ -37,6 +40,7 @@ Scope {
 
       // top bright pips
       PaletteDots {
+        visible: root.showPalette
         anchors.horizontalCenter: parent.horizontalCenter
         isVertical: true
         isRegular: false
@@ -75,6 +79,7 @@ Scope {
 
       // bottom dark pips
       PaletteDots {
+        visible: root.showPalette
         anchors.horizontalCenter: parent.horizontalCenter
         isVertical: true
         isRegular: true

@@ -7,7 +7,17 @@ import Quickshell.Wayland
 Singleton {
   id: root
 
-  property bool enabled: false
+  property alias enabled: state.enabled
+  property alias showPalette: state.showPalette
+
+  PersistentProperties {
+    id: state
+    reloadableId: "focusMode"
+
+    property bool enabled: false
+    property bool showPalette: false
+  }
+
   property bool transitioning: false
 
   Timer {
@@ -45,5 +55,9 @@ Singleton {
 
   function disable(): void {
     setEnabled(false)
+  }
+
+  function togglePalette(): void {
+    showPalette = !showPalette
   }
 }

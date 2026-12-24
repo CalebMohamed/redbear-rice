@@ -48,12 +48,6 @@ hl.window_rule({
     float = true,
 })
 
--- makes foot transparent
--- hl.window_rule({
---     match = { class = "foot" },
---     opacity = "0.85 0.85",
--- })
-
 -- don't try and give quickshell shadows
 -- in here, it doesn't support shadows
 -- for the layers quickshell uses

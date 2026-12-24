@@ -5,15 +5,23 @@ import Quickshell.Hyprland
 
 Singleton {
   id: root
-  // this service is the authorative location of whether the Centre is open so
-  // that the widget can hook into it without having to be connected directly
-  // to it
-  property bool centreOpen: false
 
-  property string panelMode: "notifications"
+  // this service is the authorative source of
+  // - whether the centre is open
+  // - which panel is showing (notifications or clipboard)
+  // - which screen the centre should open on
+  property alias centreOpen: state.centreOpen
+  property alias panelMode: state.panelMode
+  property alias centreScreen: state.centreScreen
 
-  // the service also determines what screen the centre should open on
-  property var centreScreen: null
+  PersistentProperties {
+    id: state
+    reloadableId: "centre"
+
+    property bool centreOpen: false
+    property string panelMode: "notifications"
+    property var centreScreen: null
+  }
 
   signal centreOpened()
 

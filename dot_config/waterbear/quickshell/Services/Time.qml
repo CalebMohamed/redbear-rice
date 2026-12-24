@@ -13,8 +13,16 @@ Singleton {
 
   // is also responsible for whether the clock is showing at the top of the screen
   // and determines which screen the clock should open on
-  property bool clockOpen: false
-  property var clockScreen: null
+  property alias clockOpen: state.clockOpen
+  property alias clockScreen: state.clockScreen
+
+  PersistentProperties {
+    id: state
+    reloadableId: "time"
+
+    property bool clockOpen: false
+    property var clockScreen: null
+  }
 
   signal clockOpened()
 

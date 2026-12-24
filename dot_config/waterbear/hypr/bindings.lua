@@ -29,6 +29,7 @@ hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("ls $HOME/Pictures/wallpapers
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("waterbear-lock"))
 -- focus
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("qs ipc call focus toggle"))
+hl.bind(mainMod .. "+ semicolon", hl.dsp.exec_cmd("qs ipc call focus palette"))
 -- open system centre
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("qs ipc call centre toggle"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call centre notifications"))
