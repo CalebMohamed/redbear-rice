@@ -1,64 +1,83 @@
 import QtQuick
 import Quickshell
-
 import qs as Shell
 import WallustTheme
 
 import "../../Widgets/"
+import "../../Components/"
 
-PanelWindow {
+Scope {
   id: root
 
-  // for top left anchor
-  // anchors {
-  //   top: true
-  //   left: true
-  // }
+  required property var screen
 
-  // margins {
-  //   top: 8
-  //   left: 8
-  // }
+  PanelWindow {
+    screen: root.screen
 
-  // for left-middle anchor
-  anchors {
-    left: true
-  }
+    // for left-middle anchor
+    anchors {
+      left: true
+    }
 
-  margins {
-    left: 8
-  }
+    margins {
+      left: 8
+    }
 
-  exclusionMode: ExclusionMode.Ignore
+    exclusionMode: ExclusionMode.Ignore
 
-  implicitHeight: widgets.implicitHeight + 20
-  implicitWidth: Shell.Style.borderSize
+    implicitHeight: leftBar.implicitHeight
+    implicitWidth: Shell.Style.borderSize
 
-  color: "transparent"
-
-  Rectangle {
-    anchors.fill: parent
-
-    radius: Shell.Style.cornerRadius
-    color: Colors.background
+    color: "transparent"
 
     Column {
-      id: widgets
+      id: leftBar
+      anchors.fill: parent
+      spacing: 6
 
-      anchors.centerIn: parent
-      spacing: 12
-
-      WorkspaceIndicator{
+      // top bright pips
+      PaletteDots {
+        anchors.horizontalCenter: parent.horizontalCenter
         isVertical: true
-        anchors.horizontalCenter: parent.horizontalCenter
+        isRegular: false
       }
 
-      PowerWidget{
+      // middle ui pill
+      Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
+
+        implicitHeight: widgets.implicitHeight + 20
+        implicitWidth: Shell.Style.borderSize
+
+        radius: Shell.Style.cornerRadius
+        color: Colors.background
+
+        Column {
+          id: widgets
+
+          anchors.centerIn: parent
+          spacing: 12
+
+          WorkspaceIndicator{
+            isVertical: true
+            anchors.horizontalCenter: parent.horizontalCenter
+          }
+
+          PowerWidget{
+            anchors.horizontalCenter: parent.horizontalCenter
+          }
+
+          NotificationWidget{
+            anchors.horizontalCenter: parent.horizontalCenter
+          }
+        }
       }
 
-      NotificationWidget{
+      // bottom dark pips
+      PaletteDots {
         anchors.horizontalCenter: parent.horizontalCenter
+        isVertical: true
+        isRegular: true
       }
     }
   }

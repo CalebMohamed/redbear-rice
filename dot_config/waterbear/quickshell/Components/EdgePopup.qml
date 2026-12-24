@@ -4,6 +4,8 @@ import QtQuick
 import qs as Shell
 import WallustTheme
 
+import "../Services/"
+
 PanelWindow {
   id: root
 
