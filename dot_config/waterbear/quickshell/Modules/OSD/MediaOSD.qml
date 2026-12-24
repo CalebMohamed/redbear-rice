@@ -23,6 +23,7 @@ EdgePopup {
   }
 
   open: false
+  detached: FocusMode.enabled
   edge: EdgePopup.Right
   popupWidth: Shell.Style.uiFont.pixelSize * 2
   popupHeight: content.implicitHeight

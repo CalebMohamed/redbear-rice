@@ -21,6 +21,12 @@ PanelWindow {
   }
 
   required property bool open
+  property bool detached: false
+  property real detachedMargin: 8
+
+  readonly property real edgeMargin:
+  detached ? detachedMargin : Shell.Style.borderSize
+
   signal closeRequested
 
   property int edge: EdgePopup.Left
@@ -149,23 +155,23 @@ PanelWindow {
    * its centre coincides with anchorPosition.
    */
   margins {
-    left: edge === EdgePopup.Left ? Shell.Style.borderSize
+    left: edge === EdgePopup.Left ? edgeMargin
     : (!horizontal && anchorItem !== null ? anchorPosition - implicitWidth / 2
     : 0)
 
     right: edge === EdgePopup.Right
-    ? Shell.Style.borderSize : 0
+    ? edgeMargin : 0
 
-    top: edge === EdgePopup.Top ? Shell.Style.borderSize
+    top: edge === EdgePopup.Top ? edgeMargin
     : (horizontal && anchorItem !== null ? anchorPosition - implicitHeight / 2
     : 0)
 
     bottom: edge === EdgePopup.Bottom
-    ? Shell.Style.borderSize : 0
+    ? edgeMargin : 0
   }
 
-  implicitWidth: horizontal ? popupWidth : popupWidth + corner * 2
-  implicitHeight: horizontal ? popupHeight + corner * 2 : popupHeight
+  implicitWidth: horizontal || detached ? popupWidth : popupWidth + corner * 2
+  implicitHeight: !horizontal || detached ? popupHeight : popupHeight + corner * 2
 
   mask: Region {
     item: root.open ? popupContent : null
@@ -180,16 +186,22 @@ PanelWindow {
     anchors.verticalCenter: root.horizontal ? parent.verticalCenter : undefined
     anchors.horizontalCenter: !root.horizontal ? parent.horizontalCenter : undefined
 
-    topLeftRadius: root.edge === EdgePopup.Right || root.edge === EdgePopup.Bottom
+    readonly property real pillRadius: Math.min(width, height) / 2
+
+    topLeftRadius: root.detached ? pillRadius
+    : root.edge === EdgePopup.Right || root.edge === EdgePopup.Bottom
     ? root.corner : 0
 
-    bottomLeftRadius: root.edge === EdgePopup.Right || root.edge === EdgePopup.Top
+    bottomLeftRadius: root.detached ? pillRadius
+    : root.edge === EdgePopup.Right || root.edge === EdgePopup.Top
     ? root.corner : 0
 
-    topRightRadius: root.edge === EdgePopup.Left || root.edge === EdgePopup.Bottom
+    topRightRadius: root.detached ? pillRadius
+    : root.edge === EdgePopup.Left || root.edge === EdgePopup.Bottom
     ? root.corner : 0
 
-    bottomRightRadius: root.edge === EdgePopup.Left || root.edge === EdgePopup.Top
+    bottomRightRadius: root.detached ? pillRadius
+    : root.edge === EdgePopup.Left || root.edge === EdgePopup.Top
     ? root.corner : 0
 
     color: Colors.background
@@ -221,6 +233,7 @@ PanelWindow {
     }
 
     Behavior on x {
+      enabled: !root.detached && !FocusMode.transitioning
       NumberAnimation {
         duration: 200
         easing.type: Easing.OutCubic
@@ -228,6 +241,7 @@ PanelWindow {
     }
 
     Behavior on y {
+      enabled: !root.detached && !FocusMode.transitioning
       NumberAnimation {
         duration: 200
         easing.type: Easing.OutCubic
@@ -253,6 +267,8 @@ PanelWindow {
 
     anchors.top: root.horizontal ? parent.top : undefined
     anchors.left: !root.horizontal ? parent.left : undefined
+
+    visible: !root.detached
 
     rotation: {
       switch (root.edge) {
@@ -287,6 +303,7 @@ PanelWindow {
     y: root.open ? shownY : hiddenY
 
     Behavior on x {
+      enabled: !root.detached && !FocusMode.transitioning
       NumberAnimation {
         duration: 200
         easing.type: Easing.OutCubic
@@ -294,6 +311,7 @@ PanelWindow {
     }
 
     Behavior on y {
+      enabled: !root.detached && !FocusMode.transitioning
       NumberAnimation {
         duration: 200
         easing.type: Easing.OutCubic
@@ -307,6 +325,8 @@ PanelWindow {
 
     anchors.bottom: root.horizontal ? parent.bottom : undefined
     anchors.right: !root.horizontal ? parent.right : undefined
+
+    visible: !root.detached
 
     rotation: {
       switch (root.edge) {
@@ -341,6 +361,7 @@ PanelWindow {
     y: root.open ? shownY : hiddenY
 
     Behavior on x {
+      enabled: !root.detached && !FocusMode.transitioning
       NumberAnimation {
         duration: 200
         easing.type: Easing.OutCubic
@@ -348,6 +369,7 @@ PanelWindow {
     }
 
     Behavior on y {
+      enabled: !root.detached && !FocusMode.transitioning
       NumberAnimation {
         duration: 200
         easing.type: Easing.OutCubic

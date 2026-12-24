@@ -8,6 +8,7 @@ import "../Components"
 
 EdgePopup {
   open: Time.clockOpen
+  detached: FocusMode.enabled
   onCloseRequested: Time.closeClock()
 
   popupWidth: Shell.Style.uiFont.pixelSize * 16

@@ -8,13 +8,31 @@ Singleton {
   id: root
 
   property bool enabled: false
+  property bool transitioning: false
+
+  Timer {
+    id: transitionTimer
+
+    interval: 250
+    repeat: false
+
+    onTriggered: root.transitioning = false
+  }
 
   // Public mutations --------------------------------------------
-
-  // this is here in case I want to add more functionality
-  // in the future
   function setEnabled(value: bool): void {
+    if (enabled === value)
+    return
+
+    transitioning = true
+
+    if (Time.clockOpen)
+    Time.closeClock()
+
+    OSD.closeAll()
+
     enabled = value
+    transitionTimer.restart()
   }
 
   function toggle(): void {

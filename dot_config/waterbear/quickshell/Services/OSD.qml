@@ -71,4 +71,9 @@ Singleton {
     if (osd)
     osd.open = false
   }
+
+  function closeAll(): void {
+    for (const instance of _instances)
+    instance.osd.open = false
+  }
 }
