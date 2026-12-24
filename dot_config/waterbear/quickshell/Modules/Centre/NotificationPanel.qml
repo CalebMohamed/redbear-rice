@@ -14,18 +14,6 @@ Rectangle {
 
   property int selectedIndex: 0
 
-  width: parent.width * 0.4
-
-  anchors {
-    top: parent.top
-    right: parent.right
-    bottom: parent.bottom
-
-    topMargin: 15 + Shell.Style.borderSize
-    rightMargin: 15 + Shell.Style.borderSize
-    bottomMargin: 15 + Shell.Style.borderSize
-  }
-
   radius: Shell.Style.cornerRadius
   color: Colors.background
   opacity: 0.85

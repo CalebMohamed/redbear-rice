@@ -10,6 +10,8 @@ Singleton {
   // to it
   property bool centreOpen: false
 
+  property string panelMode: "notifications"
+
   // the service also determines what screen the centre should open on
   property var centreScreen: null
 
@@ -33,8 +35,7 @@ Singleton {
     }
 
     centreOpen = true
-
-    NotificationService.makeReady()
+    preparePanel()
     centreOpened()
   }
 
@@ -47,5 +48,29 @@ Singleton {
     closeCentre()
     else
     openCentre()
+  }
+
+  // control for switching between the notifications and clipboard panels.
+  function setPanel(mode) {
+    if (mode !== "notifications" && mode !== "clipboard")
+    return
+
+    panelMode = mode
+
+    if (centreOpen)
+    preparePanel()
+  }
+
+  function togglePanel() {
+    setPanel(panelMode === "notifications"
+    ? "clipboard"
+    : "notifications")
+  }
+
+  function preparePanel() {
+    if (panelMode === "notifications")
+    NotificationService.makeReady()
+    else
+    ClipboardService.makeReady()
   }
 }

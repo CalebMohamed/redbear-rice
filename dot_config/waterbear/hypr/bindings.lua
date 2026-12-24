@@ -27,8 +27,12 @@ hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("set-background"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("ls $HOME/Pictures/wallpapers | wmenu-pretty -p 'select wallpaper' -l 10 -i | xargs -I {} set-background '{}'"))
 -- lock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("waterbear-lock"))
+-- focus
+hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("qs ipc call focus toggle"))
 -- open system centre
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call centre toggle"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("qs ipc call centre toggle"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call centre notifications"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("qs ipc call centre clipboard"))
 -- open system clock
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("qs ipc call clock toggle"))
 -- cycle power mode
@@ -38,7 +42,7 @@ hl.bind(mainMod .. " + I", hl.dsp.exec_cmd("qs ipc call caffeine toggle"))
 -- toggle wireguard 
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wireguard toggle"))
 -- selection oracle
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("selection-oracle"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("selection-oracle"))
 -- open a program
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(menu))
 

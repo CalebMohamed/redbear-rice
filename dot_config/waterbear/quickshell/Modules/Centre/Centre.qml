@@ -33,12 +33,12 @@ PanelWindow {
   color: "transparent"
 
   CentreControls {
-    id: keyboardScope
+    id: controls
 
     anchors.fill: parent
     focus: CentreService.centreOpen
 
-    panel: panel
+    panel: panelLoader.item
   }
 
   // Backdrop
@@ -54,9 +54,40 @@ PanelWindow {
     }
   }
 
-  NotificationPanel {
-    id: panel
-    keyboardScope: keyboardScope
+  Loader {
+    id: panelLoader
+
+    width: parent.width * 0.4
+
+    anchors {
+      top: parent.top
+      right: parent.right
+      bottom: parent.bottom
+
+      topMargin: 15 + Shell.Style.borderSize
+      rightMargin: 15 + Shell.Style.borderSize
+      bottomMargin: 15 + Shell.Style.borderSize
+    }
+
+    sourceComponent: CentreService.panelMode === "clipboard"
+    ? clipboardComponent
+    : notificationComponent
+  }
+
+  Component {
+    id: notificationComponent
+
+    NotificationPanel {
+      keyboardScope: controls
+    }
+  }
+
+  Component {
+    id: clipboardComponent
+
+    ClipboardPanel {
+      keyboardScope: controls
+    }
   }
 
   BentoDisplay {

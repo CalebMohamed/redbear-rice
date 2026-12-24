@@ -8,6 +8,7 @@ import Quickshell.Networking
 import "./Components/"
 import "./Services/"
 import "./Modules/Frame/"
+import "./Modules/MinimalShell/"
 import "./Modules/OSD/"
 import "./Modules/Centre/"
 
@@ -72,6 +73,22 @@ Scope {
 
     function close() {
       CentreService.closeCentre()
+    }
+
+    function clipboard(): void {
+      var wasClipboard = CentreService.panelMode == "clipboard"
+      CentreService.setPanel("clipboard")
+
+      if (!CentreService.centreOpen || wasClipboard)
+      CentreService.toggleCentre()
+    }
+
+    function notifications(): void {
+      var wasNotifications = CentreService.panelMode == "notifications"
+      CentreService.setPanel("notifications")
+
+      if (!CentreService.centreOpen || wasNotifications)
+      CentreService.toggleCentre()
     }
   }
 
@@ -143,22 +160,46 @@ Scope {
     }
   }
 
+  IpcHandler {
+    target: "focus"
+
+    function toggle(): void {
+      FocusMode.toggle()
+    }
+  }
+
   Variants {
     model: Quickshell.screens
 
     Scope {
+      id: screenScope
+
       required property var modelData
 
-      Frame {
-        screen: modelData
+      LazyLoader {
+        active: !FocusMode.enabled
+
+        Scope {
+          Frame {
+            screen: screenScope.modelData
+          }
+
+          FrameWidgets {
+            screen: screenScope.modelData
+          }
+        }
       }
 
-      FrameWidgets {
-        screen: modelData
+      LazyLoader {
+        active: FocusMode.enabled
+
+        MinimalShell {
+          screen: screenScope.modelData
+        }
       }
 
       MediaOSD {
-        screen: modelData
+        screen: screenScope.modelData
       }
     }
   }
