@@ -5,7 +5,12 @@
 -- Set programs that you use
 local terminal    = "foot"
 local fileManager = "dolphin"
-local menu        = "wmenu-pretty --run"
+local menu        = "qs ipc call launcher toggle"
+local background  = "qs ipc call launcher wallpapers"
+
+-- old wmenu style launchers
+-- local menu        = "wmenu-pretty --run"
+-- local background  = "ls $HOME/Pictures/wallpapers | wmenu-pretty -p 'select wallpaper' -l 10 -i | xargs -I {} set-background '{}'"
 
 ---------------------
 ---- KEYBINDINGS ----
@@ -24,7 +29,7 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]])
 
 -- wallpaper change, b random, shift + b select
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("set-background"))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("ls $HOME/Pictures/wallpapers | wmenu-pretty -p 'select wallpaper' -l 10 -i | xargs -I {} set-background '{}'"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(background))
 -- lock
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("waterbear-lock"))
 -- focus

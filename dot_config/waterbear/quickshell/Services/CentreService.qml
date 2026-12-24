@@ -12,7 +12,7 @@ Singleton {
   // - which screen the centre should open on
   property alias centreOpen: state.centreOpen
   property alias panelMode: state.panelMode
-  property alias centreScreen: state.centreScreen
+  property alias screen: state.screen
 
   PersistentProperties {
     id: state
@@ -20,7 +20,7 @@ Singleton {
 
     property bool centreOpen: false
     property string panelMode: "notifications"
-    property var centreScreen: null
+    property var screen: null
   }
 
   signal centreOpened()
@@ -32,11 +32,11 @@ Singleton {
     const monitor = Hyprland.focusedMonitor
 
     if (monitor !== null) {
-      for (const screen of Quickshell.screens) {
-        const hm = Hyprland.monitorFor(screen)
+      for (const _screen of Quickshell.screens) {
+        const hm = Hyprland.monitorFor(_screen)
 
         if (hm !== null && hm.id === monitor.id) {
-          centreScreen = screen
+          screen = _screen
           break
         }
       }

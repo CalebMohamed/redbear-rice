@@ -14,14 +14,14 @@ Singleton {
   // is also responsible for whether the clock is showing at the top of the screen
   // and determines which screen the clock should open on
   property alias clockOpen: state.clockOpen
-  property alias clockScreen: state.clockScreen
+  property alias screen: state.screen
 
   PersistentProperties {
     id: state
     reloadableId: "time"
 
     property bool clockOpen: false
-    property var clockScreen: null
+    property var screen: null
   }
 
   signal clockOpened()
@@ -38,11 +38,11 @@ Singleton {
     const monitor = Hyprland.focusedMonitor
 
     if (monitor !== null) {
-      for (const screen of Quickshell.screens) {
-        const hm = Hyprland.monitorFor(screen)
+      for (const _screen of Quickshell.screens) {
+        const hm = Hyprland.monitorFor(_screen)
 
         if (hm !== null && hm.id === monitor.id) {
-          clockScreen = screen
+          screen = _screen
           break
         }
       }
