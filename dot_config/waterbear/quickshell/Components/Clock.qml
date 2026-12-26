@@ -12,7 +12,7 @@ EdgePopup {
   onCloseRequested: Time.closeClock()
 
   popupWidth: Shell.Style.uiFont.pixelSize * 16
-  popupHeight: Shell.Style.uiFont.pixelSize * 1.25
+  popupHeight: detached ? Shell.Style.borderSize : Shell.Style.uiFont.pixelSize * 1.25
 
   edge: EdgePopup.Edge.Top
 

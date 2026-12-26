@@ -28,13 +28,13 @@ Scope {
 
     exclusionMode: ExclusionMode.Ignore
 
-    implicitHeight: leftBar.implicitHeight
+    implicitHeight: bar.implicitHeight
     implicitWidth: Shell.Style.borderSize
 
     color: "transparent"
 
     Column {
-      id: leftBar
+      id: bar
       anchors.fill: parent
       spacing: 6
 
